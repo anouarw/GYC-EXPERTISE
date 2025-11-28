@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYC-EXPERTISE | Bureau d'Études & Ingénierie BTP</title>
+    <meta name="description" content="GYC-EXPERTISE - Bureau d'études et conseil en ingénierie BTP à Casablanca. Études techniques, dimensionnement d'infrastructures, métrés et budgétisation depuis 2015.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deepest: #0a0e14;
+            --bg-deep: #0d1321;
+            --bg-primary: #1a2332;
+            --bg-light: #243447;
+            --bg-accent: #2d4263;
+            --gold: #c9a227;
+            --gold-light: #d4b94c;
+            --text-primary: #f4f6f8;
+            --text-secondary: #b8c5d4;
+            --text-muted: #8a9db0;
+            --border-color: #2d4263;
+            --input-bg: #0a0e14;
+            --card-bg: linear-gradient(135deg, #0d1321, #1a2332);
+            --hero-bg: linear-gradient(135deg, #0a0e14 0%, #0d1321 50%, #1a2332 100%);
+            --section-alt: linear-gradient(180deg, #0d1321 0%, #0a0e14 100%);
+            --nav-bg: rgba(10, 14, 20, 0.98);
+            --hero-text: #f4f6f8;
+            --hero-subtitle: #8a9db0;
+            --logo-dark: url('Logos/Logo%20or.webp');
+            --logo-light: url('Logos/Logo%20couleur.webp');
+        }
+
+        [data-theme="light"] {
+            --bg-deepest: #f8fafc;
+            --bg-deep: #f1f5f9;
+            --bg-primary: #e2e8f0;
+            --bg-light: #cbd5e1;
+            --bg-accent: #94a3b8;
+            --gold: #b8860b;
+            --gold-light: #daa520;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --input-bg: #ffffff;
+            --card-bg: linear-gradient(135deg, #ffffff, #f1f5f9);
+            --hero-bg: linear-gradient(135deg, #1e3a5f 0%, #1e4976 50%, #2563eb 100%);
+            --section-alt: linear-gradient(180deg, #f1f5f9 0%, #f8fafc 100%);
+            --nav-bg: rgba(248, 250, 252, 0.98);
+            --hero-text: #ffffff;
+            --hero-subtitle: rgba(255,255,255,0.85);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-deepest);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: linear-gradient(to bottom, var(--nav-bg), transparent);
+            transition: all 0.4s ease;
+        }
+        .nav.scrolled {
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            padding: 0.8rem 5%;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+        }
+        .logo-container { display: flex; align-items: center; }
+        .logo-img {
+            height: 55px;
+            width: auto;
+            transition: all 0.3s ease;
+        }
+        .nav.scrolled .logo-img { height: 45px; }
+        
+        /* Logo switching based on theme */
+        .logo-dark { display: block; }
+        .logo-light { display: none; }
+        [data-theme="light"] .logo-dark { display: none; }
+        [data-theme="light"] .logo-light { display: block; }
+        
+        .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem; font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute; bottom: -6px; left: 0;
+            width: 0; height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-controls { display: flex; align-items: center; gap: 1rem; }
+        
+        .theme-toggle {
+            background: var(--bg-accent);
+            border: none;
+            border-radius: 50%;
+            width: 42px; height: 42px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            color: var(--gold);
+            transition: all 0.3s ease;
+        }
+        .theme-toggle:hover { transform: scale(1.1); }
+        .theme-toggle svg { width: 20px; height: 20px; }
+        .theme-toggle .sun { display: block; }
+        .theme-toggle .moon { display: none; }
+        [data-theme="light"] .theme-toggle .sun { display: none; }
+        [data-theme="light"] .theme-toggle .moon { display: block; }
+
+        .lang-switch {
+            display: flex; gap: 0.5rem;
+            margin-left: 1rem; padding-left: 1rem;
+            border-left: 1px solid var(--border-color);
+        }
+        .lang-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.4rem 0.8rem;
+            font-size: 0.75rem; font-weight: 600;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .lang-btn.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #0a0e14;
+        }
+        [data-theme="light"] .lang-btn.active { color: #ffffff; }
+        .lang-btn:hover:not(.active) {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column; gap: 5px;
+            background: none; border: none;
+            cursor: pointer; padding: 10px;
+        }
+        .mobile-menu-btn span {
+            width: 25px; height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+            padding: 8rem 5% 4rem;
+            text-align: center;
+            background: var(--hero-bg);
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a227' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        .hero-content {
+            position: relative; z-index: 10;
+            max-width: 1000px;
+        }
+        .hero-overline {
+            display: inline-flex; align-items: center; gap: 1rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+        .hero-overline::before, .hero-overline::after {
+            content: '';
+            width: 60px; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold));
+        }
+        .hero-overline::after {
+            background: linear-gradient(90deg, var(--gold), transparent);
+        }
+        .hero-overline span {
+            font-size: 0.8rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+        }
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            font-weight: 600;
+            color: var(--hero-text);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+        .hero h1 em {
+            color: var(--gold);
+            font-style: italic;
+        }
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--hero-subtitle);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.7s forwards;
+        }
+        .hero-cta {
+            display: flex; gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.9s forwards;
+        }
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 0.85rem; font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #0a0e14;
+            box-shadow: 0 4px 20px rgba(201, 162, 39, 0.3);
+        }
+        [data-theme="light"] .btn-primary { color: #ffffff; }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(201, 162, 39, 0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        .btn-secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* Sections */
+        section { padding: 6rem 5%; position: relative; transition: background 0.4s ease; }
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+        .section-overline {
+            display: inline-block;
+            font-size: 0.75rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        /* About */
+        .about { background: var(--section-alt); }
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .about-image {
+            position: relative;
+        }
+        .about-image img {
+            width: 100%;
+            max-width: 320px;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            object-position: top;
+            display: block;
+        }
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -15px; left: -15px; right: 15px; bottom: 15px;
+            border: 1px solid var(--gold);
+            opacity: 0.5;
+            z-index: -1;
+        }
+        .about-details h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .about-title {
+            color: var(--gold);
+            font-size: 0.9rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        .about-bio { margin-bottom: 2rem; }
+        .about-bio p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 300;
+        }
+        .about-highlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+        }
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+        .highlight-icon {
+            width: 45px; height: 45px;
+            background: var(--card-bg);
+            border: 1px solid var(--gold);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .highlight-icon svg {
+            width: 20px; height: 20px;
+            stroke: var(--gold);
+        }
+        .highlight-text h4 {
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+        .highlight-text p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 300;
+        }
+
+        /* Services */
+        .services { background: var(--bg-deepest); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .service-card {
+            background: var(--card-bg);
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.5s ease;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        .service-icon {
+            width: 60px; height: 60px;
+            background: rgba(201, 162, 39, 0.1);
+            border: 1px solid var(--gold);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: all 0.4s ease;
+        }
+        .service-card:hover .service-icon { background: var(--gold); }
+        .service-icon svg {
+            width: 28px; height: 28px;
+            stroke: var(--gold);
+            transition: stroke 0.4s ease;
+        }
+        .service-card:hover .service-icon svg { stroke: #0a0e14; }
+        .service-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+        .service-card > p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 300;
+            margin-bottom: 1.2rem;
+        }
+        .service-list { list-style: none; }
+        .service-list li {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            padding: 0.4rem 0 0.4rem 1.3rem;
+            position: relative;
+            border-bottom: 1px solid rgba(138, 157, 176, 0.1);
+        }
+        .service-list li:last-child { border-bottom: none; }
+        .service-list li::before {
+            content: '';
+            position: absolute; left: 0; top: 50%;
+            transform: translateY(-50%);
+            width: 5px; height: 5px;
+            background: var(--gold);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        }
+
+        /* Expertise */
+        .expertise { background: var(--section-alt); }
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .expertise-item {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            transition: all 0.4s ease;
+        }
+        .expertise-item:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+        .expertise-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .expertise-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* References */
+        .references { background: var(--bg-deepest); }
+        .reference-logos {
+            display: flex;
+            justify-content: center; align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+        .reference-logo {
+            padding: 1.5rem 2.5rem;
+            background: rgba(26, 35, 50, 0.3);
+            border: 1px solid var(--border-color);
+            transition: all 0.4s ease;
+        }
+        [data-theme="light"] .reference-logo { background: rgba(255,255,255,0.5); }
+        .reference-logo:hover {
+            border-color: var(--gold);
+        }
+        .reference-logo span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 0.1em;
+        }
+        .testimonials {
+            display: grid;
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .testimonial {
+            background: var(--card-bg);
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            border: 1px solid var(--border-color);
+        }
+        .testimonials .testimonial { margin: 0; max-width: 100%; }
+        .testimonial::before {
+            content: '"';
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 6rem;
+            color: var(--gold);
+            opacity: 0.2;
+            position: absolute; top: 0; left: 1.5rem;
+            line-height: 1;
+        }
+        .testimonial blockquote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        .testimonial-author {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+        }
+        .testimonial-role {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 300;
+        }
+
+        /* Contact */
+        .contact { background: var(--section-alt); }
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .contact-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        .contact-info > p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        .contact-details { list-style: none; }
+        .contact-details li {
+            display: flex; align-items: flex-start; gap: 1rem;
+            margin-bottom: 1.2rem;
+            color: var(--text-secondary);
+        }
+        .contact-details svg {
+            width: 22px; height: 22px;
+            stroke: var(--gold);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .contact-details a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .contact-details a:hover { color: var(--gold); }
+        .contact-form {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border: 1px solid var(--border-color);
+        }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.8rem; font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23c9a227' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 14px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #0a0e14;
+            font-size: 0.85rem; font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+        [data-theme="light"] .submit-btn { color: #ffffff; }
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(201, 162, 39, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-deep);
+            padding: 3rem 5% 1.5rem;
+            border-top: 1px solid var(--border-color);
+            transition: background 0.4s ease;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between; align-items: flex-start;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .footer-brand { max-width: 350px; }
+        .footer-logo-img {
+            height: 50px;
+            width: auto;
+            margin-bottom: 1rem;
+        }
+        .footer-brand > p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+        .footer-links { display: flex; gap: 3rem; }
+        .footer-column h4 {
+            color: var(--gold);
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+        }
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 0.6rem; }
+        .footer-column a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+        .footer-column a:hover { color: var(--gold); }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between; align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 1.5rem;
+        }
+        .footer-bottom p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+        .social-links { display: flex; gap: 0.8rem; }
+        .social-links a {
+            width: 36px; height: 36px;
+            border: 1px solid var(--border-color);
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .social-links a:hover {
+            border-color: var(--gold);
+            background: rgba(201, 162, 39, 0.1);
+        }
+        .social-links svg {
+            width: 16px; height: 16px;
+            stroke: var(--text-muted);
+            transition: stroke 0.3s ease;
+        }
+        .social-links a:hover svg { stroke: var(--gold); }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: 1fr; max-width: 550px; }
+            .expertise-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-content { grid-template-columns: 1fr; gap: 2.5rem; }
+            .about-image { max-width: 350px; margin: 0 auto; }
+            .contact-content { grid-template-columns: 1fr; gap: 2.5rem; }
+            .footer-content { flex-direction: column; gap: 2rem; }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute; top: 100%; left: 0; right: 0;
+                flex-direction: column;
+                background: var(--nav-bg);
+                backdrop-filter: blur(20px);
+                padding: 1.5rem; gap: 1.2rem;
+            }
+            .nav-links.active { display: flex; }
+            .nav-controls {
+                position: absolute; top: 100%; left: 0; right: 0;
+                justify-content: center;
+                padding: 1rem;
+                background: var(--nav-bg);
+                display: none;
+            }
+            .nav-links.active + .nav-controls { display: flex; }
+            .mobile-menu-btn { display: flex; }
+            .about-highlights { grid-template-columns: 1fr; }
+            .expertise-grid { grid-template-columns: 1fr 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .reference-logos { gap: 1rem; }
+            .reference-logo { padding: 1rem 1.5rem; }
+            .footer-links { flex-direction: column; gap: 1.5rem; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+
+        /* Multilingue */
+        [data-lang="en"] { display: none; }
+        html[lang="en"] [data-lang="fr"] { display: none; }
+        html[lang="en"] [data-lang="en"] { display: block; }
+        html[lang="en"] span[data-lang="en"], html[lang="en"] a[data-lang="en"],
+        html[lang="en"] h1[data-lang="en"], html[lang="en"] h2[data-lang="en"],
+        html[lang="en"] h3[data-lang="en"], html[lang="en"] h4[data-lang="en"],
+        html[lang="en"] p[data-lang="en"], html[lang="en"] li[data-lang="en"],
+        html[lang="en"] label[data-lang="en"], html[lang="en"] button[data-lang="en"],
+        html[lang="en"] blockquote[data-lang="en"] { display: inline; }
+        html[lang="en"] .hero-subtitle[data-lang="en"], html[lang="en"] .section-subtitle[data-lang="en"],
+        html[lang="en"] .about-bio p[data-lang="en"], html[lang="en"] .service-card > p[data-lang="en"],
+        html[lang="en"] .contact-info > p[data-lang="en"], html[lang="en"] .footer-brand > p[data-lang="en"] { display: block; }
+        html[lang="en"] .btn[data-lang="en"], html[lang="en"] .submit-btn[data-lang="en"] { display: inline-block; }
+    </style>
+</head>
+<body>
+    <nav class="nav" id="navbar">
+        <div class="logo-container">
+            <a href="#">
+                <img src="Logos/Logo%20or.webp" alt="GYC Expertise" class="logo-img logo-dark">
+                <img src="Logos/Logo%20couleur.webp" alt="GYC Expertise" class="logo-img logo-light">
+            </a>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#about" data-lang="fr">À Propos</a><a href="#about" data-lang="en">About</a>
+            <a href="#services" data-lang="fr">Services</a><a href="#services" data-lang="en">Services</a>
+            <a href="#expertise" data-lang="fr">Expertise</a><a href="#expertise" data-lang="en">Expertise</a>
+            <a href="#references" data-lang="fr">Références</a><a href="#references" data-lang="en">References</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-controls">
+            <button class="theme-toggle" id="themeToggle" title="Changer de thème">
+                <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+            <div class="lang-switch">
+                <button class="lang-btn active" data-language="fr">FR</button>
+                <button class="lang-btn" data-language="en">EN</button>
+            </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-overline">
+                <span data-lang="fr">Bureau d'Études & Conseil</span>
+                <span data-lang="en">Engineering & Consulting Firm</span>
+            </div>
+            <h1 data-lang="fr">L'Excellence au Service de <em>l'Ingénierie BTP</em></h1>
+            <h1 data-lang="en">Excellence Serving <em>Construction Engineering</em></h1>
+            <p class="hero-subtitle" data-lang="fr">Études d'ingénierie, dimensionnement d'infrastructures et bâtiments, métrés, budgétisation et conseil stratégique. Depuis 2015, nous accompagnons vos projets de construction au Maroc.</p>
+            <p class="hero-subtitle" data-lang="en">Engineering studies, infrastructure and building design, quantity surveying, budgeting and strategic consulting. Since 2015, we support your construction projects in Morocco.</p>
+            <div class="hero-cta">
+                <a href="#contact" class="btn btn-primary" data-lang="fr">Demander un Devis</a>
+                <a href="#contact" class="btn btn-primary" data-lang="en">Request a Quote</a>
+                <a href="#services" class="btn btn-secondary" data-lang="fr">Découvrir nos Services</a>
+                <a href="#services" class="btn btn-secondary" data-lang="en">Discover our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="section-header">
+            <span class="section-overline" data-lang="fr">À Propos</span>
+            <span class="section-overline" data-lang="en">About Us</span>
+            <h2 class="section-title" data-lang="fr">Une Expertise Reconnue depuis 2015</h2>
+            <h2 class="section-title" data-lang="en">Recognized Expertise Since 2015</h2>
+            <p class="section-subtitle" data-lang="fr">GYC-EXPERTISE réunit des experts pluridisciplinaires au service de vos projets de construction.</p>
+            <p class="section-subtitle" data-lang="en">GYC-EXPERTISE brings together multidisciplinary experts to serve your construction projects.</p>
+        </div>
+        <div class="about-content">
+            <div class="about-image">
+                <img src="Image/Gemini_Generated_Image_iqnt64iqnt64iqnt.webp" alt="El Mostafa El Mouzani - Fondateur GYC Expertise">
+            </div>
+            <div class="about-details">
+                <h2>El Mostafa El Mouzani</h2>
+                <p class="about-title" data-lang="fr">Fondateur & Directeur Général</p>
+                <p class="about-title" data-lang="en">Founder & CEO</p>
+                <div class="about-bio">
+                    <p data-lang="fr">GYC-EXPERTISE est une entreprise marocaine créée en 2015, fruit d'une longue collaboration de plusieurs experts dans les domaines de l'ingénierie et du BTP.</p>
+                    <p data-lang="en">GYC-EXPERTISE is a Moroccan company created in 2015, the result of a long collaboration between several experts in the fields of engineering and construction.</p>
+                    <p data-lang="fr">Notre équipe pluridisciplinaire accompagne les maîtres d'ouvrage, promoteurs et entreprises dans la conception, le chiffrage et la réalisation de leurs projets d'infrastructures et de bâtiments.</p>
+                    <p data-lang="en">Our multidisciplinary team supports project owners, developers and companies in the design, costing and execution of their infrastructure and building projects.</p>
+                </div>
+                <div class="about-highlights">
+                    <div class="highlight-item">
+                        <div class="highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></div>
+                        <div class="highlight-text">
+                            <h4 data-lang="fr">+10 Ans d'Expérience</h4><h4 data-lang="en">+10 Years Experience</h4>
+                            <p data-lang="fr">Depuis 2015</p><p data-lang="en">Since 2015</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 10h18M3 7l9-4 9 4M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"></path></svg></div>
+                        <div class="highlight-text">
+                            <h4 data-lang="fr">Ingénierie BTP</h4><h4 data-lang="en">Construction Engineering</h4>
+                            <p data-lang="fr">Infrastructures & Bâtiments</p><p data-lang="en">Infrastructure & Buildings</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></div>
+                        <div class="highlight-text">
+                            <h4 data-lang="fr">Études & Métrés</h4><h4 data-lang="en">Studies & Quantities</h4>
+                            <p data-lang="fr">Chiffrage précis</p><p data-lang="en">Precise costing</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+                        <div class="highlight-text">
+                            <h4 data-lang="fr">Équipe Pluridisciplinaire</h4><h4 data-lang="en">Multidisciplinary Team</h4>
+                            <p data-lang="fr">Experts certifiés</p><p data-lang="en">Certified experts</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-header">
+            <span class="section-overline" data-lang="fr">Nos Domaines</span><span class="section-overline" data-lang="en">Our Fields</span>
+            <h2 class="section-title" data-lang="fr">Services & Expertises</h2><h2 class="section-title" data-lang="en">Services & Expertise</h2>
+            <p class="section-subtitle" data-lang="fr">Des solutions sur-mesure pour répondre aux défis du secteur BTP.</p>
+            <p class="section-subtitle" data-lang="en">Tailored solutions to meet the challenges of the construction sector.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M5 20V10l7-5 7 5v10M9 20v-6h6v6"></path></svg></div>
+                <h3 data-lang="fr">Études d'Ingénierie</h3><h3 data-lang="en">Engineering Studies</h3>
+                <p data-lang="fr">Conception et dimensionnement d'infrastructures et bâtiments.</p>
+                <p data-lang="en">Design and sizing of infrastructure and buildings.</p>
+                <ul class="service-list">
+                    <li data-lang="fr">Études techniques détaillées</li><li data-lang="en">Detailed technical studies</li>
+                    <li data-lang="fr">Dimensionnement structurel</li><li data-lang="en">Structural sizing</li>
+                    <li data-lang="fr">Plans d'exécution</li><li data-lang="en">Execution plans</li>
+                    <li data-lang="fr">Notes de calcul</li><li data-lang="en">Calculation notes</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg></div>
+                <h3 data-lang="fr">Métrés & Budgétisation</h3><h3 data-lang="en">Quantities & Budgeting</h3>
+                <p data-lang="fr">Établissement précis des quantités et études de prix.</p>
+                <p data-lang="en">Precise quantity take-off and pricing studies.</p>
+                <ul class="service-list">
+                    <li data-lang="fr">Métrés tous corps d'état</li><li data-lang="en">All-trade quantity surveying</li>
+                    <li data-lang="fr">Études de prix</li><li data-lang="en">Pricing studies</li>
+                    <li data-lang="fr">Budgets prévisionnels</li><li data-lang="en">Budget forecasting</li>
+                    <li data-lang="fr">Analyse des coûts</li><li data-lang="en">Cost analysis</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></div>
+                <h3 data-lang="fr">Conseil & Stratégie</h3><h3 data-lang="en">Consulting & Strategy</h3>
+                <p data-lang="fr">Accompagnement stratégique de vos projets de construction.</p>
+                <p data-lang="en">Strategic support for your construction projects.</p>
+                <ul class="service-list">
+                    <li data-lang="fr">Conseil en investissement</li><li data-lang="en">Investment advisory</li>
+                    <li data-lang="fr">Études de faisabilité</li><li data-lang="en">Feasibility studies</li>
+                    <li data-lang="fr">Optimisation des coûts</li><li data-lang="en">Cost optimization</li>
+                    <li data-lang="fr">Assistance technique</li><li data-lang="en">Technical assistance</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="expertise" id="expertise">
+        <div class="section-header">
+            <span class="section-overline" data-lang="fr">Nos Chiffres</span><span class="section-overline" data-lang="en">Our Numbers</span>
+            <h2 class="section-title" data-lang="fr">Une Expertise Quantifiée</h2><h2 class="section-title" data-lang="en">Quantified Expertise</h2>
+        </div>
+        <div class="expertise-grid">
+            <div class="expertise-item">
+                <div class="expertise-number">30+</div>
+                <div class="expertise-label" data-lang="fr">Années d'expérience</div>
+                <div class="expertise-label" data-lang="en">Years of experience</div>
+            </div>
+            <div class="expertise-item">
+                <div class="expertise-number">150+</div>
+                <div class="expertise-label" data-lang="fr">Projets réalisés</div>
+                <div class="expertise-label" data-lang="en">Completed projects</div>
+            </div>
+            <div class="expertise-item">
+                <div class="expertise-number">70+</div>
+                <div class="expertise-label" data-lang="fr">Clients satisfaits</div>
+                <div class="expertise-label" data-lang="en">Satisfied clients</div>
+            </div>
+            <div class="expertise-item">
+                <div class="expertise-number">100%</div>
+                <div class="expertise-label" data-lang="fr">Engagement qualité</div>
+                <div class="expertise-label" data-lang="en">Quality commitment</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="references" id="references">
+        <div class="section-header">
+            <span class="section-overline" data-lang="fr">Ils nous font confiance</span><span class="section-overline" data-lang="en">They trust us</span>
+            <h2 class="section-title" data-lang="fr">Références & Partenaires</h2><h2 class="section-title" data-lang="en">References & Partners</h2>
+        </div>
+        <div class="reference-logos">
+            <div class="reference-logo"><span data-lang="fr">Promoteurs Immobiliers</span><span data-lang="en">Real Estate Developers</span></div>
+            <div class="reference-logo"><span data-lang="fr">Entreprises BTP</span><span data-lang="en">Construction Companies</span></div>
+            <div class="reference-logo"><span data-lang="fr">Maîtres d'Ouvrage</span><span data-lang="en">Project Owners</span></div>
+            <div class="reference-logo"><span data-lang="fr">Bureaux d'Études</span><span data-lang="en">Engineering Firms</span></div>
+        </div>
+        <div class="testimonials">
+            <div class="testimonial">
+                <blockquote data-lang="fr">"GYC-EXPERTISE nous a accompagnés avec professionnalisme dans nos études techniques. Leur rigueur et leur réactivité ont été déterminantes pour la réussite de notre projet."</blockquote>
+                <blockquote data-lang="en">"GYC-EXPERTISE supported us professionally in our technical studies. Their rigor and responsiveness were decisive for the success of our project."</blockquote>
+                <p class="testimonial-author" data-lang="fr">— Directeur de Projet</p>
+                <p class="testimonial-author" data-lang="en">— Project Director</p>
+                <p class="testimonial-role" data-lang="fr">Promoteur Immobilier à Casablanca</p>
+                <p class="testimonial-role" data-lang="en">Real Estate Developer in Casablanca</p>
+            </div>
+            <div class="testimonial">
+                <blockquote data-lang="fr">"Une équipe réactive qui a sécurisé la structure d'un complexe hôtelier en délai record, tout en restant très pédagogique avec nos équipes internes."</blockquote>
+                <blockquote data-lang="en">"A responsive team that secured the structure of a hotel complex on a tight deadline while clearly guiding our in-house teams."</blockquote>
+                <p class="testimonial-author" data-lang="fr">— Responsable Technique</p>
+                <p class="testimonial-author" data-lang="en">— Technical Manager</p>
+                <p class="testimonial-role" data-lang="fr">Groupe Hôtelier</p>
+                <p class="testimonial-role" data-lang="en">Hospitality Group</p>
+            </div>
+            <div class="testimonial">
+                <blockquote data-lang="fr">"Leur accompagnement sur le métré et la budgétisation nous a permis de sécuriser 8% d'optimisation sans compromettre la qualité du chantier."</blockquote>
+                <blockquote data-lang="en">"Their quantity take-off and budgeting support helped us secure an 8% optimization without compromising site quality."</blockquote>
+                <p class="testimonial-author" data-lang="fr">— Directeur Financier</p>
+                <p class="testimonial-author" data-lang="en">— CFO</p>
+                <p class="testimonial-role" data-lang="fr">Entreprise Générale</p>
+                <p class="testimonial-role" data-lang="en">General Contractor</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <span class="section-overline" data-lang="fr">Parlons de votre projet</span><span class="section-overline" data-lang="en">Let's discuss your project</span>
+            <h2 class="section-title" data-lang="fr">Nous Contacter</h2><h2 class="section-title" data-lang="en">Contact Us</h2>
+        </div>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3 data-lang="fr">Échangeons ensemble</h3><h3 data-lang="en">Let's talk together</h3>
+                <p data-lang="fr">Promoteur, maître d'ouvrage ou entreprise BTP, nous vous accompagnons dans vos projets.</p>
+                <p data-lang="en">Developer, project owner or construction company, we support you in your projects.</p>
+                <ul class="contact-details">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <div>
+                            <strong>GYC-EXPERTISE</strong><br>
+                            106, Boulevard Moulay Rachid<br>
+                            (Ex. Bd Franklin Roosevelt)<br>
+                            Espace Porte d'Anfa, Rdc n°8<br>
+                            Casablanca, Maroc
+                        </div>
+                    </li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg><a href="mailto:contact@gyc-expertise.com">contact@gyc-expertise.com</a></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><a href="tel:+212522000000">+212 5 22 00 00 00</a></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg><a href="https://linkedin.com" target="_blank">LinkedIn</a></li>
+                </ul>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="name" data-lang="fr">Nom complet</label><label for="name" data-lang="en">Full name</label><input type="text" id="name" required></div>
+                        <div class="form-group"><label for="email">Email</label><input type="email" id="email" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="org" data-lang="fr">Société</label><label for="org" data-lang="en">Company</label><input type="text" id="org"></div>
+                        <div class="form-group"><label for="service" data-lang="fr">Service</label><label for="service" data-lang="en">Service</label><select id="service"><option value="">---</option><option value="etudes" data-lang="fr">Études d'Ingénierie</option><option value="etudes" data-lang="en">Engineering Studies</option><option value="metres" data-lang="fr">Métrés & Budgétisation</option><option value="metres" data-lang="en">Quantities & Budgeting</option><option value="conseil" data-lang="fr">Conseil & Stratégie</option><option value="conseil" data-lang="en">Consulting & Strategy</option></select></div>
+                    </div>
+                    <div class="form-group"><label for="message" data-lang="fr">Message</label><label for="message" data-lang="en">Message</label><textarea id="message" required></textarea></div>
+                    <button type="submit" class="submit-btn" data-lang="fr">Envoyer</button><button type="submit" class="submit-btn" data-lang="en">Send</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="Logos/Logo%20or.webp" alt="GYC Expertise" class="footer-logo-img logo-dark">
+                <img src="Logos/Logo%20couleur.webp" alt="GYC Expertise" class="footer-logo-img logo-light">
+                <p data-lang="fr">Bureau d'études et conseil en ingénierie BTP depuis 2015.</p>
+                <p data-lang="en">Engineering and construction consulting firm since 2015.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#about" data-lang="fr">À Propos</a><a href="#about" data-lang="en">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#expertise">Expertise</a></li>
+                        <li><a href="#references" data-lang="fr">Références</a><a href="#references" data-lang="en">References</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 data-lang="fr">Services</h4><h4 data-lang="en">Services</h4>
+                    <ul>
+                        <li><a href="#services" data-lang="fr">Études d'Ingénierie</a><a href="#services" data-lang="en">Engineering Studies</a></li>
+                        <li><a href="#services" data-lang="fr">Métrés & Budgétisation</a><a href="#services" data-lang="en">Quantities & Budgeting</a></li>
+                        <li><a href="#services" data-lang="fr">Conseil & Stratégie</a><a href="#services" data-lang="en">Consulting & Strategy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 GYC-EXPERTISE. <span data-lang="fr">Tous droits réservés.</span><span data-lang="en">All rights reserved.</span></p>
+            <div class="social-links">
+                <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                <a href="mailto:contact@gyc-expertise.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50));
+
+        // Mobile menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+
+        // Language switch
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.documentElement.lang = btn.dataset.language;
+                document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); document.getElementById('navLinks').classList.remove('active'); }
+            });
+        });
+
+        // Form
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert(document.documentElement.lang === 'en' ? 'Thank you! We will contact you shortly.' : 'Merci ! Nous vous contacterons rapidement.');
+            e.target.reset();
+        });
+
+        // Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.style.opacity = '1'; entry.target.style.transform = 'translateY(0)'; } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.service-card, .highlight-item, .reference-logo, .expertise-item').forEach(el => {
+            el.style.opacity = '0'; el.style.transform = 'translateY(30px)'; el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
